@@ -8,7 +8,7 @@ Panel local de monitoreo de red con estética CRT retro en fósforo verde (`#33f
 - `main.py`: punto de entrada / orquestación local en Python.
 - `frontend/`: interfaz en React + Vite (`src/App.jsx`, `src/App.css`, `src/index.css`).
 
-## Archivos locales excluidos (no se suben a Git)
+## Archivos locales excluidos
 Por privacidad y limpieza del repositorio, `.gitignore` excluye:
 - `conocidos.json` (tu `WHITELIST` local)
 - `cache_fabricantes.json`
