@@ -1,0 +1,716 @@
+@import url("https://fonts.googleapis.com/css2?family=VT323&display=swap");
+
+* {
+  box-sizing: border-box;
+  border-radius: 0 !important;
+}
+
+body {
+  margin: 0;
+  background: #020703;
+  color: #33ff66;
+  font-family: "VT323", "Courier New", monospace;
+  font-size: 18px;
+  line-height: 1.2;
+  text-shadow: 0 0 4px rgba(51, 255, 102, 0.3);
+}
+
+.crt-shell {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 10px 14px 20px;
+}
+
+.scanlines {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.22) 3px
+  );
+}
+
+.mb {
+  margin-bottom: 12px;
+}
+
+.no-mb {
+  margin-bottom: 0 !important;
+  border-bottom: none !important;
+  padding-bottom: 0 !important;
+}
+
+/* Header */
+.sys-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  border: 2px solid #33ff66;
+  background: #041007;
+  padding: 6px 12px;
+  margin-bottom: 10px;
+}
+
+.sys-left,
+.sys-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.sys-title {
+  font-size: 22px;
+  letter-spacing: 2px;
+}
+
+.cursor {
+  animation: blink 0.9s step-end infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.sys-tag {
+  padding: 0 6px;
+  font-size: 16px;
+}
+
+.sys-tag.ok {
+  background: #33ff66;
+  color: #020703;
+  text-shadow: none;
+}
+
+.sys-tag.crit {
+  background: #ff3b30;
+  color: #020703;
+  text-shadow: none;
+}
+
+.sys-meta {
+  color: #1faa44;
+  font-size: 16px;
+}
+
+.sys-toggle {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.sys-toggle input {
+  accent-color: #33ff66;
+}
+
+/* Botones CRT */
+button {
+  background: #020703;
+  color: #33ff66;
+  border: 1px solid #33ff66;
+  padding: 3px 9px;
+  font-family: "VT323", "Courier New", monospace;
+  font-size: 17px;
+  cursor: pointer;
+  text-transform: uppercase;
+  text-shadow: inherit;
+}
+
+button:hover:not(:disabled),
+button.active {
+  background: #33ff66;
+  color: #020703;
+  text-shadow: none;
+}
+
+button:disabled {
+  opacity: 0.4;
+}
+
+.btn-inline {
+  border: none;
+  padding: 0 3px;
+}
+
+.btn-inline.crit {
+  color: #ff3b30;
+}
+
+.btn-inline.crit:hover {
+  background: #ff3b30;
+  color: #020703;
+}
+
+/* Alertas */
+.alert-strip {
+  border: 2px solid #ffcc00;
+  background: #1a1200;
+  color: #ffcc00;
+  padding: 6px 12px;
+  margin-bottom: 10px;
+}
+
+/* KPIs */
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+@media (max-width: 800px) {
+  .kpi-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.kpi-box {
+  border: 1px solid #33ff66;
+  background: #040d06;
+  padding: 6px 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.kpi-box.kpi-crit {
+  border-color: #ff3b30;
+}
+
+.kpi-key {
+  color: #1faa44;
+  font-size: 15px;
+}
+
+.kpi-val {
+  font-size: 30px;
+  line-height: 1;
+}
+
+.kpi-box.kpi-crit .kpi-val {
+  color: #ff3b30;
+}
+
+/* Grids */
+.grid-3 {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr 1fr;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+@media (max-width: 960px) {
+  .grid-3,
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.box {
+  border: 1px solid #33ff66;
+  background: #040d06;
+  padding: 10px 12px;
+}
+
+.box-title {
+  color: #33ff66;
+  font-size: 17px;
+  margin-bottom: 8px;
+  border-bottom: 1px dashed #1faa44;
+  padding-bottom: 3px;
+}
+
+/* Gráfica 1: Distribución */
+.stack-bar {
+  display: flex;
+  height: 22px;
+  border: 1px solid #33ff66;
+  margin: 10px 0;
+}
+
+.seg.crit { background: #ff3b30; }
+.seg.ok { background: #33ff66; }
+.seg.dim { background: #145324; }
+
+.dist-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 16px;
+}
+
+.crit-txt { color: #ff3b30; }
+.dim-txt { color: #1faa44; }
+
+/* Gráfica 2: Barras verticales Wi-Fi */
+.vbar-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  height: 110px;
+  padding-top: 6px;
+}
+
+.vbar-col {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.vbar-num {
+  font-size: 14px;
+}
+
+.vbar-track {
+  flex: 1;
+  width: 100%;
+  max-width: 28px;
+  border: 1px solid #145324;
+  display: flex;
+  align-items: flex-end;
+}
+
+.vbar-fill {
+  width: 100%;
+  background: #33ff66;
+}
+
+.vbar-fill.hot {
+  background: #ffcc00;
+}
+
+.vbar-lbl {
+  font-size: 14px;
+  color: #1faa44;
+}
+
+/* Gráfica 3: Barras horizontales fabricantes */
+.hbar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hbar-row {
+  display: grid;
+  grid-template-columns: 110px 1fr 22px;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+}
+
+.hbar-lbl {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hbar-track {
+  height: 12px;
+  border: 1px solid #145324;
+}
+
+.hbar-fill {
+  height: 100%;
+  background: #33ff66;
+}
+
+.hbar-num {
+  text-align: right;
+}
+
+/* Toolbar & tablas */
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+  border-bottom: 1px dashed #1faa44;
+  padding-bottom: 6px;
+}
+
+.toolbar-right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.search-input {
+  background: #020703;
+  color: #33ff66;
+  border: 1px solid #33ff66;
+  padding: 3px 8px;
+  font-family: "VT323", "Courier New", monospace;
+  font-size: 17px;
+  width: 210px;
+  outline: none;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.scroll-sm {
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 17px;
+}
+
+th,
+td {
+  padding: 4px 8px;
+  text-align: left;
+  border-bottom: 1px dashed #145324;
+  white-space: nowrap;
+}
+
+th {
+  color: #33ff66;
+  border-bottom: 1px solid #33ff66;
+}
+
+tbody tr:hover {
+  background: #0b2411;
+}
+
+.click {
+  cursor: pointer;
+}
+
+.badge-t {
+  padding: 0 5px;
+}
+
+.badge-t.ok {
+  border: 1px solid #33ff66;
+}
+
+.badge-t.dim {
+  border: 1px solid #1faa44;
+  color: #1faa44;
+}
+
+.badge-t.crit {
+  background: #ff3b30;
+  color: #020703;
+  text-shadow: none;
+}
+
+.empty {
+  text-align: center;
+  color: #1faa44;
+  padding: 16px;
+}
+
+/* Consola inferior */
+.console-panel {
+  border: 2px solid #33ff66;
+  background: #020703;
+  padding: 8px 12px;
+}
+
+.log-stream {
+  color: #1faa44;
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+
+.cmd-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-top: 1px dashed #1faa44;
+  padding-top: 6px;
+}
+
+.cmd-form input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #33ff66;
+  font-family: "VT323", "Courier New", monospace;
+  font-size: 18px;
+}
+
+/* Modal */
+.modal-bg {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-box {
+  background: #020703;
+  border: 2px solid #33ff66;
+  padding: 16px;
+  width: 100%;
+  max-width: 360px;
+}
+
+.modal-box label {
+  display: block;
+  color: #1faa44;
+  margin-bottom: 2px;
+}
+
+.term-input {
+  width: 100%;
+  background: #041007;
+  border: 1px solid #33ff66;
+  color: #33ff66;
+  font-family: "VT323", "Courier New", monospace;
+  font-size: 18px;
+  padding: 5px 8px;
+  margin-bottom: 10px;
+  outline: none;
+}
+
+.modal-btns {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* Scrollbars en fósforo verde (Chrome / Edge) */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #020703;
+  border-left: 1px solid #145324;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1faa44;
+  border: 1px solid #020703;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #33ff66;
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #1faa44 #020703;
+}
+/* ===== MODO RESPONSIVO 100vh (SE ADAPTA A CUALQUIER PANTALLA) ===== */
+html,
+body,
+#root {
+  height: 100vh;
+  overflow: hidden; /* Evita scroll doble en la ventana */
+}
+
+.crt-shell {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 8px 12px;
+  gap: 6px;
+}
+
+/* Elementos que NO deben encogerse */
+.sys-bar,
+.alert-strip,
+.kpi-row,
+.grid-3,
+.console-panel {
+  flex-shrink: 0;
+  margin-bottom: 0 !important;
+}
+
+/* La tabla ARP ocupa TODO el espacio sobrante disponible */
+.crt-shell > .box.mb {
+  flex: 1;
+  min-height: 0; /* Clave para que el scroll interno funcione en Flexbox */
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 0 !important;
+}
+
+.crt-shell > .box.mb .table-wrap {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  max-height: none;
+}
+
+/* La fila inferior (Wi-Fi + Whitelist) toma ~24% de la altura de la pantalla */
+.grid-2.mb {
+  flex-shrink: 0;
+  height: 24vh;
+  min-height: 130px;
+  margin-bottom: 0 !important;
+}
+
+.grid-2.mb > .box {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.grid-2.mb .table-wrap.scroll-sm {
+  flex: 1;
+  min-height: 0;
+  max-height: none;
+  overflow-y: auto;
+}
+
+/* Consola inferior con tope de altura */
+.log-stream {
+  max-height: 10vh;
+  overflow-y: auto;
+}
+
+/* Fuentes que escalan suavemente según el ancho de pantalla */
+body {
+  font-size: clamp(14px, 1.05vw, 18px);
+}
+
+.kpi-val {
+  font-size: clamp(20px, 1.8vw, 30px);
+}
+
+/* En pantallas muy angostas o divididas, vuelve al scroll normal */
+@media (max-width: 900px) {
+  html,
+  body,
+  #root {
+    overflow: auto;
+    height: auto;
+  }
+  .crt-shell {
+    height: auto;
+  }
+  .grid-2.mb {
+    height: auto;
+  }
+}
+/* ===== DISTRIBUCIÓN 2 COLUMNAS (ESTILO BTOP / MAINFRAME) ===== */
+.main-workspace {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 2.15fr 1fr; /* ~68% izquierda / ~32% derecha */
+  gap: 8px;
+}
+
+.col-main,
+.col-side {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+}
+
+.arp-panel {
+  flex: 1.4;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.wifi-panel {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.whitelist-panel {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.arp-panel .table-wrap,
+.wifi-panel .table-wrap,
+.whitelist-panel .table-wrap {
+  flex: 1;
+  min-height: 0;
+  max-height: none;
+  overflow-y: auto;
+}
+
+/* Leyenda de distribución en una sola línea para ahorrar espacio vertical */
+.dist-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+/* Gráficas derechas un poco más compactas */
+.col-side .vbar-chart {
+  height: 74px;
+}
+
+.col-side .stack-bar {
+  height: 14px;
+  margin: 4px 0;
+}
+
+@media (max-width: 1000px) {
+  .main-workspace {
+    grid-template-columns: 1fr;
+  }
+}
+/* ===== TERMINAL INFERIOR MÁS GRANDE ===== */
+.console-panel {
+  padding: 10px 14px;
+}
+
+.log-stream {
+  max-height: 22vh;   /* Antes 10vh: ahora te caben ~10-12 líneas cómodas */
+  min-height: 120px;  /* Altura mínima fija para que nunca se vea aplastada */
+  font-size: 16px;
+  line-height: 1.3;
+  overflow-y: auto;
+  margin-bottom: 8px;
+}
+
+.cmd-form {
+  padding-top: 8px;
+}
+
+.cmd-form .prompt,
+.cmd-form input {
+  font-size: 20px;    /* Prompt y texto que escribes un poco más grandes */
+}
